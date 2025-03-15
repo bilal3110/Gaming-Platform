@@ -18,7 +18,7 @@
   <ul class="menu-inner py-1">
     <!-- Dashboards -->    
     <li class="menu-item active">
-      <a href="" class="menu-link menu-toggle">
+      <a href="{{route('dashboard')}}" class="menu-link menu-toggle">
         <i class="menu-icon tf-icons bx bx-home-circle"></i>
         <div data-i18n="Dashboards">Dashboards</div>
       </a>
@@ -28,7 +28,7 @@
     </li> --}}
     <!-- Pages -->
     <li class="menu-item">
-      <a href="" class="menu-link menu-toggle">
+      <a href="{{route('distributor')}}" class="menu-link menu-toggle">
         <i class="menu-icon tf-icons bx bx-dock-top"></i>
         <div data-i18n="Account Settings">Distributors</div>
       </a>

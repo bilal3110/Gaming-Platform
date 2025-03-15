@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\DistributorController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -22,3 +23,7 @@ Route::get('/',[AdminController::class,'index'])->name('dashboard');
 Route::get('/login/Page',[AdminController::class,'loginPage'])->name('loginPage');
 Route::post('/login/Admin',[AdminController::class,'login'])->name('login');
 Route::post('/add-admin',[AdminController::class,'addAdmin'])->name('add-admin');
+
+
+//<-------------------------Distriutor Routes------------------------>
+Route::get('/distributor',[DistributorController::class,'index'])->name('distributor');

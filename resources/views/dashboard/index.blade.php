@@ -239,40 +239,60 @@
                                                     </tr>
                                                 </thead>
                                                 <tbody class="table-border-bottom-0">
-                                                    <tr>
-                                                        <td>1</td>
-                                                        <td>John Doe</td>
-                                                        <td>john_doe</td>
-                                                        </td>
-                                                    </tr>
+                                                    @foreach ($admin as $data)
+                                                        <tr>
+                                                            <td>{{ $loop->iteration }}</td>
+                                                            <td>{{ $data->admin_name }}</td>
+                                                            <td>{{ $data->admin_username }}</td>
+                                                        </tr>
+                                                    @endforeach
                                                 </tbody>
                                             </table>
                                         </div>
                                     </div>
                                 </div>
+                                {{-- Pagination Code --}}
                                 <div class="col-lg-12 mb-4">
                                     <div class="row">
                                         <div class="col-lg-6">
                                             <div class="demo-inline-spacing">
                                                 <nav aria-label="Page navigation">
                                                     <ul class="pagination">
-                                                        <li class="page-item prev">
-                                                            <a class="page-link" href="javascript:void(0);"><i
-                                                                    class="tf-icon bx bx-chevron-left"></i></a>
-                                                        </li>
-                                                        <li class="page-item">
-                                                            <a class="page-link" href="javascript:void(0);">1</a>
-                                                        </li>
-                                                        <li class="page-item active">
-                                                            <a class="page-link" href="javascript:void(0);">2</a>
-                                                        </li>
-                                                        <li class="page-item">
-                                                            <a class="page-link" href="javascript:void(0);">3</a>
-                                                        </li>
-                                                        <li class="page-item next">
-                                                            <a class="page-link" href="javascript:void(0);"><i
-                                                                    class="tf-icon bx bx-chevron-right"></i></a>
-                                                        </li>
+                                                        @if ($admin->onfirstPage())
+                                                            <li class="page-item prev disabled">
+                                                                <a class="page-link"></a>
+                                                            </li>
+                                                        @else
+                                                            <li class="page-item prev">
+                                                                <a href="{{ $admin->previousPageUrl() }}"
+                                                                    class="page-link">Previous</a>
+                                                            </li>
+                                                        @endif
+                                                        @foreach ($admin->getUrlRange(1, $admin->lastPage()) as $page => $url)
+                                                            @if ($page == $admin->currentPage())
+                                                                <li class="page-item active">
+                                                                    <a class="page-link"
+                                                                        href="#">{{ $page }}</a>
+                                                                </li>
+                                                            @else
+                                                                <li class="page-item">
+                                                                    <a class="ttpage-link"
+                                                                        href="{{ $url }}">{{ $page }}</a>
+                                                                </li>
+                                                            @endif
+                                                        @endforeach
+
+                                                        @if ($admin->hasMorePages())
+                                                            <li class="page-item next">
+                                                                <a class="page-link" href="{{ $admin->nextPageUrl() }}"><i
+                                                                        class="tf-icon bx bx-chevron-right"></i></a>
+                                                            </li>
+                                                        @else
+                                                            <li class="page-item next">
+                                                                <a class="page-link" href="#"><i
+                                                                        class="tf-icon bx bx-chevron-right"></i></a>
+                                                            </li>
+                                                        @endif
                                                     </ul>
                                                 </nav>
                                                 <!--/ Basic Pagination -->
