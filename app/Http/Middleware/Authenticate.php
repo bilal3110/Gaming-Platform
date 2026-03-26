@@ -15,7 +15,14 @@ class Authenticate extends Middleware
     protected function redirectTo($request)
     {
         if (! $request->expectsJson()) {
-            return route('login');
+            // If accessing game or game/*
+            if ($request->is('/') || $request->is('game') || $request->is('game/*')) {
+                return route('gameLoginPage');
+            }
+    
+            // For all other routes (dashboard/admin/etc.)
+            return route('loginPage');
         }
     }
+    
 }

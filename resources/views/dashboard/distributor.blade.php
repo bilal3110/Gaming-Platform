@@ -15,64 +15,77 @@
                     </div>
 
                     <div class="navbar-nav-right d-flex align-items-center" id="navbar-collapse">
-                      <div class="nav-txt">
-                        <h6 class="text-secondary my-2
-                        " style="font-size: 20px"><strong>Distributors</strong></h6>
-                      </div>
+                        <div class="nav-txt">
+                            <h6 class="text-secondary my-2
+                        " style="font-size: 20px">
+                                <strong>Distributors</strong>
+                            </h6>
+                        </div>
                         <ul class="navbar-nav flex-row align-items-center ms-auto">
-                            <!-- User -->
-                            <li class="nav-item navbar-dropdown dropdown-user dropdown">
-                                <a class="nav-link dropdown-toggle hide-arrow" href="javascript:void(0);"
-                                    data-bs-toggle="dropdown">
-                                    <div class="avatar avatar-online">
-                                        <img src="../assets/img/avatars/1.png" alt
-                                            class="w-px-40 h-auto rounded-circle" />
-                                    </div>
-                                </a>
-                                <ul class="dropdown-menu dropdown-menu-end">
-                                    <li>
-                                        <a class="dropdown-item" href="#">
-                                            <div class="d-flex">
-                                                <div class="flex-shrink-0 me-3">
-                                                    <div class="avatar avatar-online">
-                                                        <img src="../assets/img/avatars/1.png" alt
-                                                            class="w-px-40 h-auto rounded-circle" />
+                                <!-- User -->
+                                <li class="nav-item navbar-dropdown dropdown-user dropdown">
+                                    <a class="nav-link dropdown-toggle hide-arrow" href="javascript:void(0);"
+                                        data-bs-toggle="dropdown">
+                                        <div class="avatar avatar-online">
+                                            <img src="../dashboard/assets/img/avatars/1.png" alt
+                                                class="w-px-40 h-auto rounded-circle" />
+                                        </div>
+                                    </a>
+                                    <ul class="dropdown-menu dropdown-menu-end">
+                                        <li>
+                                            <a class="dropdown-item" href="#">
+                                                <div class="d-flex">
+                                                    <div class="flex-shrink-0 me-3">
+                                                        <div class="avatar avatar-online">
+                                                            <img src="../dashboard/assets/img/avatars/1.png" alt
+                                                                class="w-px-40 h-auto rounded-circle" />
+                                                        </div>
+                                                    </div>
+                                                    <div class="flex-grow-1">
+                                                        @php
+                                                            if(auth()->guard('admin')->check()){
+                                                                $name = auth()->guard('admin')->user()->admin_name;
+                                                                $role = "Admin";
+                                                            }elseif(auth()->guard('distributor')->check()){
+                                                                $name = auth()->guard('distributor')->user()->distributor_name;
+                                                                $role = "Distributor";
+                                                            }elseif(auth()->guard('agent')->check()){
+                                                                $name = auth()->guard('agent')->user()->agent_name;
+                                                                $role = "Agent";
+                                                            }elseif(auth()->guard('player')->check()){
+                                                                $name = auth()->guard('player')->user()->player_name;
+                                                                $role = "Player";
+                                                            }
+                                                        @endphp
+                                                        <span class="fw-medium d-block">
+                                                            {{$name}}
+                                                        </span>
+                                                        <small class="text-muted">{{$role}}</small>
                                                     </div>
                                                 </div>
-                                                <div class="flex-grow-1">
-                                                    <span class="fw-medium d-block">John Doe</span>
-                                                    <small class="text-muted">Admin</small>
-                                                </div>
-                                            </div>
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <div class="dropdown-divider"></div>
-                                    </li>
-                                    <li>
-                                        <a class="dropdown-item" href="#">
-                                            <i class="bx bx-user me-2"></i>
-                                            <span class="align-middle">My Profile</span>
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a class="dropdown-item" href="#">
-                                            <i class="bx bx-cog me-2"></i>
-                                            <span class="align-middle">Settings</span>
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <div class="dropdown-divider"></div>
-                                    </li>
-                                    <li>
-                                        <a class="dropdown-item" href="javascript:void(0);">
-                                            <i class="bx bx-power-off me-2"></i>
-                                            <span class="align-middle">Log Out</span>
-                                        </a>
-                                    </li>
-                                </ul>
-                            </li>
-                            <!--/ User -->
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <div class="dropdown-divider"></div>
+                                        </li>
+                                        <li>
+                                            <a class="dropdown-item" href="{{route('settings')}}">
+                                                <i class="bx bx-cog me-2"></i>
+                                                <span class="align-middle">Settings</span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <div class="dropdown-divider"></div>
+                                        </li>
+                                        <li>
+                                            <a class="dropdown-item" href="{{ route('logout') }}">
+                                                <i class="bx bx-power-off me-2"></i>
+                                                <span class="align-middle">Log Out</span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </li>
+                                <!--/ User -->
                         </ul>
                     </div>
                 </nav>
@@ -85,129 +98,184 @@
 
                     <div class="container-xxl flex-grow-1 container-p-y">
                         <div class="row">
-                          <div class="col-lg-12 mb-4 order-0">
-                            <div class="col-lg-12 col-md-6">
-                                <!-- Large Modal -->
-                                <div class="modal fade" id="largeModal" tabindex="-1" aria-hidden="true">
-                                    <div class="modal-dialog modal-lg" role="document">
-                                        <div class="modal-content">
-                                            <div class="modal-header">
-                                                <h5 class="modal-title" id="exampleModalLabel3">Add Distributor</h5>
-                                                <button type="button" class="btn-close" data-bs-dismiss="modal"
-                                                    aria-label="Close"></button>
-                                            </div>
-                                            <div class="modal-body">
-                                                <form action="" method="POST">
-                                                    @csrf
-                                                    <div class="mb-3">
-                                                        <label class="form-label"
-                                                            for="basic-default-fullname">Name</label>
-                                                        <input type="text" class="form-control"
-                                                            id="basic-default-fullname" name="distributor_name" />
-                                                    </div>
-                                                    <div class="mb-3">
-                                                        <label class="form-label"
-                                                            for="basic-default-company">User ID</label>
-                                                        <input type="text" class="form-control"
-                                                            id="basic-default-company" name="distributor_userid" />
-                                                    </div>
-                                                    <div class="mb-3">
-                                                        <label class="form-label"
-                                                            for="basic-default-phone">Password</label>
-                                                        <input type="password" id="basic-default-phone"
-                                                            class="form-control phone-mask"
-                                                            name="distributor_password" />
-                                                    </div>
-                                                    <button type="submit" class="btn btn-primary">Send</button>
-                                                </form>
+                            <div class="col-lg-12 mb-4 order-0">
+                                @if (session('success'))
+                                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                        {{ session('success') }}
+                                        <button type="button" class="btn-close" data-bs-dismiss="alert"
+                                            aria-label="Close"></button>
+                                    </div>
+                                @else
+                                    @if (session('error'))
+                                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                            {{ session('error') }}
+                                            <button type="button" class="btn-close" data-bs-dismiss="alert"
+                                                aria-label="Close"></button>
+                                        </div>
+                                    @endif
+                                @endif
+                                <div class="col-lg-12 col-md-6">
+                                    <!-- Large Modal -->
+                                    <div class="modal fade" id="largeModal" tabindex="-1" aria-hidden="true">
+                                        <div class="modal-dialog modal-lg" role="document">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title" id="exampleModalLabel3">Add Distributor</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                        aria-label="Close"></button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    <form action="{{ route('add-dist') }}" method="POST">
+                                                        @csrf
+                                                        <input type="hidden" name="admin_id"
+                                                            value="{{ auth()->user()->admin_id ?? 1 }}" />
+                                                        <div class="mb-3">
+                                                            <label class="form-label"
+                                                                for="basic-default-fullname">Name</label>
+                                                            <input type="text" class="form-control"
+                                                                id="basic-default-fullname" name="distributor_name" />
+                                                        </div>
+                                                        <div class="mb-3">
+                                                            <label class="form-label"
+                                                                for="basic-default-phone">Password</label>
+                                                            <input type="password" id="basic-default-phone"
+                                                                class="form-control phone-mask"
+                                                                name="distributor_password"
+                                                                placeholder="Max 8 Chracters" />
+                                                        </div>
+                                                        <button type="submit" class="btn btn-primary">Send</button>
+                                                    </form>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
-                                </div>
-                                <div>
-                                  <h1 style="font-size: 20px; font-weight: 700; padding-top: 16px;">Rental
-                                      Properties</h1>
-                                  <div class="d-flex justify-content-between flex-wrap gap-3">
-                                      <span class="d-flex gap-2">
-                                          <span>
-                                              <button id="addRent" type="button" class="btn btn-primary"
-                                              data-bs-toggle="modal" data-bs-target="#largeModal">
-                                              Add Distributor
-                                          </button>
-                                          </span>
-                                          {{-- <span>
+                                    <div>
+                                        <h1 style="font-size: 20px; font-weight: 700; padding-top: 16px;">Rental
+                                            Properties</h1>
+                                        <div class="d-flex justify-content-between flex-wrap gap-3">
+                                            <span class="d-flex gap-2">
+                                                <span>
+                                                    <button id="addRent" type="button" class="btn btn-primary"
+                                                        data-bs-toggle="modal" data-bs-target="#largeModal">
+                                                        Add Distributor
+                                                    </button>
+                                                </span>
+                                                {{-- <span>
                                               <a href="{{ route('RentOutDisplay') }}" class="btn btn-success">Rent
                                                   Out</a>
                                           </span> --}}
-                                      </span>
-                                      <span class="d-flex">
-                                          <form action="" method="GET" class="d-flex gap-2">
-                                              <div class="mb-3">
-                                                  <input type="text"
-                                                      class="form-control border-0 shadow-none ps-1 ps-sm-2"
-                                                      placeholder="Search..." aria-label="Search..." name="search" />
-                                              </div>
-                                              <div>
-                                                  <input type="submit" class="btn btn-primary">
-                                              </div>
-                                              <div>
-                                                  <a href="{{route('distributor')}}" class="btn btn-success">Reset</a>
-                                              </div>
-                                          </form>
-                                      </span>
+                                            </span>
+                                            <span class="d-flex">
+                                                <form action="{{route('distributor')}}" method="GET" class="d-flex gap-2">
+                                                    <div class="mb-3">
+                                                        <input type="text"
+                                                            class="form-control border-0 shadow-none ps-1 ps-sm-2"
+                                                            placeholder="Search..." aria-label="Search..."
+                                                            name="search" />
+                                                    </div>
+                                                    <div>
+                                                        <input type="submit" class="btn btn-primary">
+                                                    </div>
+                                                    <div>
+                                                        <a href="{{ route('distributor') }}"
+                                                            class="btn btn-success">Reset</a>
+                                                    </div>
+                                                </form>
+                                            </span>
 
-                                  </div>
-                              </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-12 mb-4 order-0">
-                            <div class="card">
-                                <h5 class="card-header">Admins</h5>
-                                <div class="table-responsive text-nowrap">
-                                    <table class="table">
-                                        <thead>
-                                            <tr>
-                                                <th>Sr No</th>
-                                                <th>Name</th>
-                                                <th>Username</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody class="table-border-bottom-0">
-                                            {{-- @foreach ($admin as $data)
-                                                <tr>
-                                                    <td>{{ $loop->iteration }}</td>
-                                                    <td>{{ $data->admin_name }}</td>
-                                                    <td>{{ $data->admin_username }}</td>
-                                                </tr>
-                                            @endforeach --}}
-                                        </tbody>
-                                    </table>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
+                            <div class="col-lg-12 mb-4 order-0">
+                                <div class="card">
+                                    <h5 class="card-header">Admins</h5>
+                                    <div class="table-responsive text-nowrap">
+                                        <table class="table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Sr No</th>
+                                                    <th>Name</th>
+                                                    <th>User ID</th>
+                                                    <th>Coins</th>
+                                                    <th>Status</th>
+                                                    <th>Actions</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody class="table-border-bottom-0">
+                                                @foreach ($distributors as $distributor)
+                                                    <tr>
+                                                        <td>{{ $loop->iteration }}</td>
+                                                        <td>{{ $distributor->distributor_name }}</td>
+                                                        <td>{{ $distributor->distributor_id }}</td>
+                                                        <td>{{ $distributor->distributor_coins ?? '00' }}</td>
+                                                        <td>{{ $distributor->distributor_status == 1 ? 'Active' : 'Ban' }}
+                                                        </td>
+                                                        <td>
+                                                            <div class="dropdown">
+                                                                <button type="button"
+                                                                    class="btn p-0 dropdown-toggle hide-arrow"
+                                                                    data-bs-toggle="dropdown">
+                                                                    <i class="bx bx-dots-vertical-rounded"></i>
+                                                                </button>
+                                                                <div class="dropdown-menu">
+                                                                    <a class="dropdown-item"
+                                                                        href="{{ route('update-status', $distributor->d_id) }}">Ban</a>
+                                                                    <a class="dropdown-item"
+                                                                        href="{{ route('update-status', $distributor->d_id) }}">Unban</a>
+                                                                    <a class="dropdown-item" href="{{route('view-distributor', $distributor->d_id)}}">View</a>
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                @endforeach
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            {{-- Pagination Code --}}
                             <div class="col-lg-12 mb-4">
                                 <div class="row">
                                     <div class="col-lg-6">
                                         <div class="demo-inline-spacing">
                                             <nav aria-label="Page navigation">
                                                 <ul class="pagination">
-                                                    <li class="page-item prev">
-                                                        <a class="page-link" href="javascript:void(0);"><i
-                                                                class="tf-icon bx bx-chevron-left"></i></a>
-                                                    </li>
-                                                    <li class="page-item">
-                                                        <a class="page-link" href="javascript:void(0);">1</a>
-                                                    </li>
-                                                    <li class="page-item active">
-                                                        <a class="page-link" href="javascript:void(0);">2</a>
-                                                    </li>
-                                                    <li class="page-item">
-                                                        <a class="page-link" href="javascript:void(0);">3</a>
-                                                    </li>
-                                                    <li class="page-item next">
-                                                        <a class="page-link" href="javascript:void(0);"><i
-                                                                class="tf-icon bx bx-chevron-right"></i></a>
-                                                    </li>
+                                                    @if ($distributors->onfirstPage())
+                                                        <li class="page-item prev disabled">
+                                                            <a class="page-link"></a>
+                                                        </li>
+                                                    @else
+                                                        <li class="page-item prev">
+                                                            <a href="{{ $distributors->previousPageUrl() }}"
+                                                                class="page-link">Previous</a>
+                                                        </li>
+                                                    @endif
+                                                    @foreach ($distributors->getUrlRange(1, $distributors->lastPage()) as $page => $url)
+                                                        @if ($page == $distributors->currentPage())
+                                                            <li class="page-item active">
+                                                                <a class="page-link"
+                                                                    href="#">{{ $page }}</a>
+                                                            </li>
+                                                        @else
+                                                            <li class="page-item">
+                                                                <a class="ttpage-link"
+                                                                    href="{{ $url }}">{{ $page }}</a>
+                                                            </li>
+                                                        @endif
+                                                    @endforeach
+
+                                                    @if ($distributors->hasMorePages())
+                                                        <li class="page-item next">
+                                                            <a class="page-link" href="{{ $distributors->nextPageUrl() }}"><i
+                                                                    class="tf-icon bx bx-chevron-right"></i></a>
+                                                        </li>
+                                                    @else
+                                                        <li class="page-item next">
+                                                            <a class="page-link" href="#"><i
+                                                                    class="tf-icon bx bx-chevron-right"></i></a>
+                                                        </li>
+                                                    @endif
                                                 </ul>
                                             </nav>
                                             <!--/ Basic Pagination -->
@@ -220,4 +288,4 @@
                     </div>
                     <!-- / Content -->
 
-@endsection
+                @endsection

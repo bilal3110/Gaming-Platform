@@ -45,6 +45,21 @@ return [
             'driver' => 'session',
             'provider' => 'admin',
         ],
+
+        'distributor' => [
+            'driver' => 'session',
+            'provider' => 'distributors',
+        ],
+
+        'agent' => [
+            'driver' => 'session',
+            'provider' => 'agent',
+        ],
+
+        'player' => [
+            'driver' => 'session',
+            'provider' => 'player',
+        ]
     ],
 
     /*
@@ -74,6 +89,21 @@ return [
             'driver' => 'eloquent',
             'model' => App\Models\Admin::class,
         ],
+
+        'distributors' => [
+            'driver' => 'eloquent',
+            'model' => App\Models\Distributor::class,
+        ],
+
+        'agent' => [
+            'driver' => 'eloquent',
+            'model' => App\Models\Agent::class,
+        ],
+
+        'player' => [
+            'driver' => 'eloquent',
+            'model' => App\Models\Player::class,
+        ]
 
         // 'users' => [
         //     'driver' => 'database',

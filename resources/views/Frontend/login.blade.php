@@ -30,14 +30,14 @@
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
     />
-    <link rel="stylesheet" href="css/styles.css" />
-    <link rel="icon" href="images/logo.png" type="image/x-icon" />
+    <link rel="stylesheet" href="{{asset('Frontend/css/styles.css')}}" />
+    <link rel="icon" href="{{asset('Frontend/images/logo.png')}}" type="image/x-icon" />
     <title>CASH POT Game Interface</title>
   </head>
   <body>
     <div id="overlay">
       <div id="overlay-logo">
-        <img src="images/logo.png" alt="">
+        <img src="{{asset('Frontend/images/logo.png')}}" alt="">
       </div>
       <small>
         Please rotate your device to landscape mode 📱
@@ -45,22 +45,23 @@
     </div>
       <div class="login-container">
         <div class="login-img">
-            <img src="images/bunny.png" alt="">
+            <img src="{{asset('Frontend/images/bunny.png')}}" alt="">
         </div>
         <div class="login-content">
             <div class="login-form">
                 <div class="login-logo">
-                    <img src="images/logo.png" alt="">
+                    <img src="{{asset('Frontend/images/logo.png')}}" alt="">
                 </div>
-                <form action="" id="login-form">
+                <form action="{{route('gameLogin')}}" method="POST" id="login-form">
+                  @csrf
                     <div class="form-group">
-                        <input type="text" name="username" id="username" class="form-control" placeholder="User ID" required>
+                        <input type="text" name="player_id" id="username" class="form-control" placeholder="User ID" required>
                     </div>
                     <div class="form-group">
-                        <input type="password" name="password" id="password" class="form-control" placeholder="Password" required>
+                        <input type="password" name="player_password" id="password" class="form-control" placeholder="Password" required>
                     </div>
                     <div class="form-check" id="checkbox">
-                        <input class="form-check-input" type="checkbox" value=""/>
+                        <input class="form-check-input" type="checkbox" value="" name="remember" />
                         <label class="form-check-label" for=""> Remember Me </label>
                     </div>
                     <div class="form-group" id="login-btn">
@@ -71,7 +72,7 @@
         </div>
       </div>
     <!-- Bootstrap JavaScript Libraries -->
-    <script src="js/script.js"></script>
+    <script src="{{asset('Frontend/js/script.js')}}"></script>
     <script
       src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
       integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"

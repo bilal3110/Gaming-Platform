@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title></title>
+        <link rel="stylesheet" href="css/reset.css" type="text/css" />
+        <link rel="stylesheet" href="css/main.css" type="text/css" />
+        <link
+            rel="stylesheet"
+            href="css/orientation_utils.css"
+            type="text/css"
+        />
+        <link rel="stylesheet" href="css/ios_fullscreen.css" type="text/css" />
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+        <meta name="csrf-token" content="{{ csrf_token() }}" />
+        <meta
+            name="viewport"
+            content="width=device-width, user-scalable=no, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, minimal-ui"
+        />
+        <meta name="msapplication-tap-highlight" content="no" />
+
+        <script type="text/javascript" src="js/jquery-3.2.1.min.js"></script>
+        <script
+            type="text/javascript"
+            src="js/createjs-2015.11.26.min.js"
+        ></script>
+        <script type="text/javascript" src="js/howler.min.js"></script>
+        <script type="text/javascript" src="js/screenfull.js"></script>
+        <script type="text/javascript" src="js/platform.js"></script>
+        <script type="text/javascript" src="js/ios_fullscreen.js"></script>
+        <script type="text/javascript" src="js/ctl_utils.js"></script>
+        <script type="text/javascript" src="js/sprite_lib.js"></script>
+        <script type="text/javascript" src="js/settings.js"></script>
+        <script type="text/javascript" src="js/CSlotSettings.js"></script>
+        <script type="text/javascript" src="js/CLang.js"></script>
+        <script type="text/javascript" src="js/CPreloader.js"></script>
+        <script type="text/javascript" src="js/CMain.js"></script>
+        <script type="text/javascript" src="js/CTextButton.js"></script>
+        <script type="text/javascript" src="js/CGfxButton.js"></script>
+        <script type="text/javascript" src="js/CToggle.js"></script>
+        <script type="text/javascript" src="js/CBetBut.js"></script>
+        <script type="text/javascript" src="js/CMenu.js"></script>
+        <script type="text/javascript" src="js/CGame.js"></script>
+        <script type="text/javascript" src="js/CReelColumn.js"></script>
+        <script type="text/javascript" src="js/CInterface.js"></script>
+        <script type="text/javascript" src="js/CPayTablePanel.js"></script>
+        <script type="text/javascript" src="js/CStaticSymbolCell.js"></script>
+        <script type="text/javascript" src="js/CTweenController.js"></script>
+        <script type="text/javascript" src="js/CCreditsPanel.js"></script>
+    </head>
+    <body ondragstart="return false;" ondrop="return false;">
+        <div
+            style="
+                position: fixed;
+                background-color: transparent;
+                top: 0px;
+                left: 0px;
+                width: 100%;
+                height: 100%;
+            "
+        ></div>
+        <script>
+            $(document).ready(function () {
+                // Global variable to hold oMain
+                let oMain;
+        
+                function getCsrfToken() {
+                    const tokenElement = document.querySelector('meta[name="csrf-token"]');
+                    if (!tokenElement) {
+                        console.error("CSRF token meta tag not found!");
+                        return null;
+                    }
+                    return tokenElement.getAttribute("content");
+                }
+        
+                // Fetch player ID
+                async function getPlayerId() {
+                    try {
+                        let response = await fetch("/player/id", {
+                            headers: { "X-Requested-With": "XMLHttpRequest" },
+                        });
+                        let data = await response.json();
+                        return data.player_id || null;
+                    } catch (error) {
+                        console.error("Error fetching player ID:", error);
+                        return null;
+                    }
+                }
+        
+                // Start the game
+                async function startGame() {
+                    let playerId = await getPlayerId();
+                    console.log("Player ID:", playerId);
+        
+                    if (playerId) {
+                        await fetchPlayerCredit(playerId);
+                    } else {
+                        console.log("No player logged in");
+                        initializeGame(0, null);
+                    }
+                }
+        
+                // Fetch initial player credit
+                function fetchPlayerCredit(playerId) {
+                    return fetch(`/player-balance/${playerId}`)
+                        .then((response) => response.json())
+                        .then((data) => {
+                            console.log("Player Credit:", data.player_coins);
+                            initializeGame(data.player_coins, playerId);
+                        })
+                        .catch((error) => {
+                            console.error("Error fetching player credit:", error);
+                            initializeGame(0, null);
+                        });
+                }
+        
+                // Update player balance in the backend
+                function updatePlayerBalance(playerId, newBalance, oMainInstance) {
+                    console.log("Sending balance update:", newBalance);
+        
+                    return fetch(`http://127.0.0.1:8000/api/update-player-balance/${playerId}`, {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "X-CSRF-TOKEN": getCsrfToken(),
+                        },
+                        body: JSON.stringify({ player_coins: newBalance }),
+                    })
+                    .then((response) => response.json())
+                    .then((data) => {
+                        console.log("🔹 API Response:", data);
+                        if (!data.success) {
+                            throw new Error("API update failed!");
+                        }
+                        oMainInstance.money = data.player_coins; // Use passed oMain instance
+                        console.log("Updated oMain.money:", oMainInstance.money);
+                    })
+                    .catch((error) => console.error("Failed to update balance:", error));
+                }
+        
+                // Initialize the game
+                function initializeGame(playerCredit, playerId) {
+                    oMain = new CMain({
+                        win_occurrence: 30,
+                        slot_cash: 100,
+                        min_reel_loop: 2,
+                        reel_delay: 6,
+                        time_show_win: 2000,
+                        time_show_all_wins: 2000,
+                        money: playerCredit,
+                        paytable_symbol_1: [0, 0, 100, 150, 200],
+                        paytable_symbol_2: [0, 0, 50, 100, 150],
+                        paytable_symbol_3: [0, 10, 25, 50, 100],
+                        paytable_symbol_4: [0, 10, 25, 50, 100],
+                        paytable_symbol_5: [0, 5, 15, 25, 50],
+                        paytable_symbol_6: [0, 2, 10, 20, 35],
+                        paytable_symbol_7: [0, 1, 5, 10, 15],
+                        fullscreen: true,
+                        check_orientation: true,
+                        show_credits: true,
+                        ad_show_counter: 3,
+                    });
+        
+                    // Attach event handlers after oMain is defined
+                    $(oMain).on("start_session", function (evt) {
+                        if (getParamValue("ctl-arcade") === "true") {
+                            parent.__ctlArcadeStartSession();
+                        }
+                    });
+        
+                    $(oMain).on("end_session", function (evt) {
+                        if (getParamValue("ctl-arcade") === "true") {
+                            parent.__ctlArcadeEndSession();
+                        }
+                    });
+        
+                    $(oMain).on("bet_placed", function (evt, oBetInfo) {
+                        var iBet = oBetInfo.bet;
+                        var iTotBet = oBetInfo.tot_bet;
+                    });
+        
+                    $(oMain).on("save_score", function (evt, iMoney) {
+                        console.log("Save score triggered with iMoney:", iMoney);
+                        if (getParamValue("ctl-arcade") === "true") {
+                            parent.__ctlArcadeSaveScore({ score: iMoney });
+                        }
+                        if (playerId) {
+                            updatePlayerBalance(playerId, iMoney, oMain);
+                        } else {
+                            console.log("No playerId available, skipping balance update");
+                            oMain.money = iMoney;
+                        }
+                    });
+        
+                    $(oMain).on("show_preroll_ad", function (evt) {
+                        // Optional ad logic
+                    });
+        
+                    $(oMain).on("show_interlevel_ad", function (evt) {
+                        if (getParamValue("ctl-arcade") === "true") {
+                            parent.__ctlArcadeShowInterlevelAD();
+                        }
+                    });
+        
+                    $(oMain).on("share_event", function (evt, iScore) {
+                        if (getParamValue("ctl-arcade") === "true") {
+                            parent.__ctlArcadeShareEvent({
+                                img: TEXT_SHARE_IMAGE,
+                                title: TEXT_SHARE_TITLE,
+                                msg: TEXT_SHARE_MSG1 + iScore + TEXT_SHARE_MSG2,
+                                msg_share: TEXT_SHARE_SHARE1 + iScore + TEXT_SHARE_SHARE2, // Fixed typo: TEXT_SHARE_SHARE1 → TEXT_SHARE_SHARE2
+                            });
+                        }
+                    });
+                }
+        
+                // Helper function to get URL parameters
+                function getParamValue(paramName) {
+                    var url = window.location.search.substring(1);
+                    var qArray = url.split("&");
+                    for (var i = 0; i < qArray.length; i++) {
+                        var pArr = qArray[i].split("=");
+                        if (pArr[0] === paramName) return pArr[1];
+                    }
+                    return null;
+                }
+        
+                // Start the game (only once)
+                startGame();
+        
+                // Handle iOS-specific resizing (assuming these are defined elsewhere)
+                if (typeof isIOS === "function" && typeof sizeHandler === "function") {
+                    if (isIOS()) {
+                        setTimeout(function () {
+                            sizeHandler();
+                        }, 200);
+                    } else {
+                        sizeHandler();
+                    }
+                } else {
+                    console.warn("isIOS() or sizeHandler() not defined; skipping resize logic.");
+                }
+            });
+        </script>
+        <div class="check-fonts">
+            <p class="check-font-1">test 1</p>
+        </div>
+
+        <canvas id="canvas" class="ani_hack" width="1500" height="640">
+        </canvas>
+        <div data-orientation="landscape" class="orientation-msg-container">
+            <p class="orientation-msg-text">Please rotate your device</p>
+        </div>
+        <div
+            id="block_game"
+            style="
+                position: fixed;
+                background-color: transparent;
+                top: 0px;
+                left: 0px;
+                width: 100%;
+                height: 100%;
+                display: none;
+            "
+        ></div>
+    </body>
+</html>

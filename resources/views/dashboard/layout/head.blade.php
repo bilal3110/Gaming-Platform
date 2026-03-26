@@ -35,6 +35,7 @@
 <!-- Vendors CSS -->
 <link rel="stylesheet" href="{{ asset('dashboard/assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css') }}" />
 <link rel="stylesheet" href="{{ asset('dashboard/assets/vendor/libs/apex-charts/apex-charts.css') }}" />
+<link rel="icon" href="{{url('../Frontend/images/logo.png')}}" type="image/x-icon">
 
 <!-- Page CSS -->
 

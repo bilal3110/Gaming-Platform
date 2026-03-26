@@ -170,11 +170,33 @@ window.addEventListener("orientationchange", checkOrientation);
 
 //Sound Toggle
 
+// const soundToggle = document.getElementById("soundToggle");
+// const audio = document.getElementById("audio");
+
+// soundToggle.addEventListener("click", function() {
+//   if (audio.paused) {
+//     audio.play();
+//     soundToggle.innerHTML = '<i class="fas fa-volume-up"></i>';
+//   } else {
+//     audio.pause();
+//     soundToggle.innerHTML = '<i class="fas fa-volume-mute"></i>';
+//   }
+// });
+
 const soundToggle = document.getElementById("soundToggle");
 const audio = document.getElementById("audio");
 
-soundToggle.addEventListener("click", function() {
+document.addEventListener("DOMContentLoaded", () => {
+  audio.play().then(() => {
+    console.log("Audio autoplayed successfully.");
+  }).catch(() => {
+    console.log("Autoplay was blocked, waiting for user interaction.");
+  });
+});
+
+soundToggle.addEventListener("click", function () {
   if (audio.paused) {
+    audio.muted = false;  // Unmute when user interacts
     audio.play();
     soundToggle.innerHTML = '<i class="fas fa-volume-up"></i>';
   } else {

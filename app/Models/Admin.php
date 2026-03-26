@@ -12,6 +12,7 @@ class Admin extends Authenticatable
 
     protected $table = 'admin';
     protected $primaryKey = 'admin_id';
+    protected $guard = 'admin';
     protected $fillable = [
         'admin_name',
         'admin_username',
@@ -26,5 +27,10 @@ class Admin extends Authenticatable
     public function getAuthPassword()
     {
         return $this->admin_password;
+    }
+
+    public function distributor()
+    {
+        return $this->hasMany(Distributor::class, 'admin_id', 'admin_id');
     }
 }
