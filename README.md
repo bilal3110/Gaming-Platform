@@ -1,66 +1,93 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# CashPot - Gaming Platform Management System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+CashPot is a comprehensive, multi-level management system designed for gaming platforms. Built on Laravel 9, it provides a robust infrastructure for managing users, distributors, agents, and players, along with integrated game hosting and coin-based transactions.
 
-## About Laravel
+## 🚀 Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+### 🏢 Multi-Level Hierarchy
+- **Admin Dashboard:** Full control over the platform, including settings, banners, notifications, and distributor management.
+- **Distributor Management:** Distributors can manage their own network of agents and handle coin recharges/redeems.
+- **Agent Management:** Agents act as the direct link to players, managing player accounts and coin balances.
+- **Player Interface:** A dedicated frontend for players to log in, view their balance, and play integrated games.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### 💰 Coin Wallet System
+- **Recharge & Redeem:** Streamlined process for adding (recharge) or withdrawing (redeem) coins across all levels.
+- **Transaction History:** Detailed logs for all recharge and redeem activities.
+- **Real-time Balance:** Players can see their coin balance updated in real-time during gameplay.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### 🎮 Integrated Games
+The platform comes pre-integrated with several popular games located in the `public/games/` directory:
+- **Keno**
+- **Legendary Panda**
+- **Viking Jackpot**
 
-## Learning Laravel
+### 📢 Dynamic Content Management
+- **Banner Management:** Admins can upload and manage promotional banners for the game interface.
+- **Notifications:** System-wide notifications managed by the Admin to keep users informed.
+- **Settings:** Global configuration for games and platform behavior.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## 🛠️ Tech Stack
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+- **Backend:** Laravel 9 (PHP 8.1+)
+- **Frontend:** Blade Templates, Vanilla CSS, JavaScript
+- **Database:** MySQL / PostgreSQL
+- **Authentication:** Multi-guard session-based authentication (Admin, Distributor, Agent, Player)
+- **Tooling:** Composer, NPM, Vite
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 2000 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## 📥 Installation & Setup
 
-## Laravel Sponsors
+Follow these steps to get the project running locally:
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+### 1. Clone the Repository
+```bash
+git clone https://github.com/bilal3110/Gaming-Platform.git
+cd CashPot
+```
 
-### Premium Partners
+### 2. Install Dependencies
+```bash
+# Install PHP dependencies
+composer install
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[OP.GG](https://op.gg)**
-- **[WebReinvent](https://webreinvent.com/?utm_source=laravel&utm_medium=github&utm_campaign=patreon-sponsors)**
-- **[Lendio](https://lendio.com)**
+# Install JS dependencies
+npm install
+```
 
-## Contributing
+### 3. Environment Configuration
+Copy the `.env.example` file to `.env` and configure your database settings:
+```bash
+cp .env.example .env
+php artisan key:generate
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 4. Database Setup
+Ensure your MySQL server is running and create a database named `cashpot`. Then run the migrations:
+```bash
+php artisan migrate
+```
 
-## Code of Conduct
+### 5. Start the Application
+```bash
+# Start the Laravel development server
+php artisan serve
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+# Build or watch assets (if using Vite)
+npm run dev
+```
 
-## Security Vulnerabilities
+The application will be accessible at `http://localhost:8000`.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## 🔐 Default Access (After Migration)
+*Note: Since there is no default seeder, you will need to manually create an Admin account in the `admin` table to access the dashboard.*
 
-## License
+- **Admin Login:** `/login/Page`
+- **Player Login:** `/game/login`
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## 📂 Project Structure
+- `app/Http/Controllers`: Contains the logic for all 4 roles.
+- `app/Models`: Database models for Admin, Agent, Player, etc.
+- `resources/views`: Blade templates for the Admin dashboard and Frontend.
+- `public/games`: Directory containing the game assets and entry points.
+
+## 📄 License
+This project is licensed under the MIT License.
