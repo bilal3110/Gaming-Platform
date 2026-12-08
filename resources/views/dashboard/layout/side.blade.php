@@ -1,10 +1,9 @@
-<aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
+<aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme cashpot-sidebar" aria-label="Main navigation">
     <div class="app-brand demo">
-        <a href="index.html" class="app-brand-link">
+        <a href="{{ route('dashboard') }}" class="app-brand-link" aria-label="CashPot dashboard">
             <span class="app-brand-logo demo p-2">
-                <img width="125px" src="{{ url('../Frontend/images/logo.png') }}" alt="">
+                <img width="125px" src="{{ asset('Frontend/images/logo.png') }}" alt="CashPot">
             </span>
-            {{-- <span class="app-brand-text menu-text fw-bold " style="font-size:20px">Chenab Realty</span> --}}
         </a>
 
         <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto d-block d-xl-none">
@@ -15,77 +14,81 @@
     <div class="menu-inner-shadow"></div>
 
     <ul class="menu-inner py-1">
-        <!-- Dashboards -->
-        <li class="menu-item active">
-            <a href="{{ route('dashboard') }}" class="menu-link menu-toggle">
+        <li class="cashpot-menu-label">Overview</li>
+        <li class="menu-item {{ request()->routeIs('dashboard') ? 'active' : '' }}">
+            <a href="{{ route('dashboard') }}" class="menu-link" {{ request()->routeIs('dashboard') ? 'aria-current=page' : '' }}>
                 <i class="menu-icon tf-icons bx bx-home-circle"></i>
-                <div data-i18n="Dashboards">Dashboards</div>
+                <div>Dashboard</div>
             </a>
         </li>
+        <li class="cashpot-menu-label">Manage</li>
         @if (auth()->guard('admin')->check())
-            <li class="menu-item">
-                <a href="{{ route('distributor') }}" class="menu-link menu-toggle">
-                    <i class="menu-icon tf-icons bx bx-dock-top"></i>
-                    <div data-i18n="Account Settings">Distributors</div>
+            <li class="menu-item {{ request()->routeIs('distributor', 'view-distributor', 'update-status') ? 'active' : '' }}">
+                <a href="{{ route('distributor') }}" class="menu-link" {{ request()->routeIs('distributor', 'view-distributor', 'update-status') ? 'aria-current=page' : '' }}>
+                    <i class="menu-icon tf-icons bx bx-buildings"></i>
+                    <div>Distributors</div>
                 </a>
             </li>
         @endif
-        @if(auth()->guard('admin')->check() || auth()->guard('distributor')->check())
-        <li class="menu-item">
-            <a href="{{ route('agent') }}" class="menu-link menu-toggle">
-                <i class="menu-icon tf-icons bx bx-dock-top"></i>
-                <div data-i18n="Account Settings">Agents</div>
-            </a>
-        </li>
+        @if (auth()->guard('admin')->check() || auth()->guard('distributor')->check())
+            <li class="menu-item {{ request()->routeIs('agent', 'viewAgent', 'update-agent-status') ? 'active' : '' }}">
+                <a href="{{ route('agent') }}" class="menu-link" {{ request()->routeIs('agent', 'viewAgent', 'update-agent-status') ? 'aria-current=page' : '' }}>
+                    <i class="menu-icon tf-icons bx bx-group"></i>
+                    <div>Agents</div>
+                </a>
+            </li>
         @endif
         @if (auth()->guard('admin')->check() || auth()->guard('agent')->check())
-            <li class="menu-item">
-                <a href="{{route('player')}}" class="menu-link menu-toggle">
-                    <i class="menu-icon tf-icons bx bx-lock-open-alt"></i>
-                    <div data-i18n="Authentications">Players</div>
+            <li class="menu-item {{ request()->routeIs('player', 'viewPlayer', 'updatePlayerStatus') ? 'active' : '' }}">
+                <a href="{{ route('player') }}" class="menu-link" {{ request()->routeIs('player', 'viewPlayer', 'updatePlayerStatus') ? 'aria-current=page' : '' }}>
+                    <i class="menu-icon tf-icons bx bx-user"></i>
+                    <div>Players</div>
                 </a>
             </li>
         @endif
-        @if (auth()->guard('admin')->check() || auth()->guard('distributor')->check() || auth()->guard('agent')->check() )
-        <li class="menu-item">
-            <a href="{{route('viewRedeem')}}" class="menu-link menu-toggle">
-                <i class="menu-icon tf-icons bx bx-lock-open-alt"></i>
-                <div data-i18n="Authentications">Redeem History</div>
-            </a>
-        </li>
-        <li class="menu-item">
-            <a href="{{route('viewRecharge')}}" class="menu-link menu-toggle">
-                <i class="menu-icon tf-icons bx bx-lock-open-alt"></i>
-                <div data-i18n="Authentications">Recharge History</div>
-            </a>
-        </li>
+        @if (auth()->guard('admin')->check() || auth()->guard('distributor')->check() || auth()->guard('agent')->check())
+            <li class="cashpot-menu-label">Transactions</li>
+            <li class="menu-item {{ request()->routeIs('viewRedeem') ? 'active' : '' }}">
+                <a href="{{ route('viewRedeem') }}" class="menu-link" {{ request()->routeIs('viewRedeem') ? 'aria-current=page' : '' }}>
+                    <i class="menu-icon tf-icons bx bx-history"></i>
+                    <div>Redeem history</div>
+                </a>
+            </li>
+            <li class="menu-item {{ request()->routeIs('viewRecharge') ? 'active' : '' }}">
+                <a href="{{ route('viewRecharge') }}" class="menu-link" {{ request()->routeIs('viewRecharge') ? 'aria-current=page' : '' }}>
+                    <i class="menu-icon tf-icons bx bx-coin-stack"></i>
+                    <div>Recharge history</div>
+                </a>
+            </li>
         @endif
-        <li class="menu-item">
-            <a href="{{route('settings')}}" class="menu-link menu-toggle">
-              <i class="menu-icon tf-icons bx bx-lock-open-alt"></i>
-              <div data-i18n="Authentications">Settings</div>
+        <li class="cashpot-menu-label">Account</li>
+        <li class="menu-item {{ request()->routeIs('settings') ? 'active' : '' }}">
+            <a href="{{ route('settings') }}" class="menu-link" {{ request()->routeIs('settings') ? 'aria-current=page' : '' }}>
+                <i class="menu-icon tf-icons bx bx-cog"></i>
+                <div>Settings</div>
             </a>
-          </li>
+        </li>
         @if (auth()->guard('admin')->check())
-            <li class="menu-item">
-                <a href="{{route('viewBanners')}}" class="menu-link menu-toggle">
-                    <i class="menu-icon tf-icons bx bx-lock-open-alt"></i>
-                    <div data-i18n="Authentications">Game Banners</div>
+            <li class="cashpot-menu-label">Content</li>
+            <li class="menu-item {{ request()->routeIs('viewBanners') ? 'active' : '' }}">
+                <a href="{{ route('viewBanners') }}" class="menu-link" {{ request()->routeIs('viewBanners') ? 'aria-current=page' : '' }}>
+                    <i class="menu-icon tf-icons bx bx-image"></i>
+                    <div>Game banners</div>
                 </a>
             </li>
-            <li class="menu-item">
-                <a href="{{route('viewNotification')}}" class="menu-link menu-toggle">
-                    <i class="menu-icon tf-icons bx bx-lock-open-alt"></i>
-                    <div data-i18n="Authentications">Notification Banners</div>
+            <li class="menu-item {{ request()->routeIs('viewNotification') ? 'active' : '' }}">
+                <a href="{{ route('viewNotification') }}" class="menu-link" {{ request()->routeIs('viewNotification') ? 'aria-current=page' : '' }}>
+                    <i class="menu-icon tf-icons bx bx-bell"></i>
+                    <div>Notifications</div>
                 </a>
             </li>
         @endif
         <li class="menu-item">
             <form action="{{ route('logout') }}" method="POST">
                 @csrf
-                <button class="menu-link menu-toggle" style="background: none; border: none;">
-                    <i class="menu-icon tf-icons bx bx-dock-top"></i>
-                    <div data-i18n="Account Settings">Logout</div>
+                <button class="menu-link" type="submit">
+                    <i class="menu-icon tf-icons bx bx-log-out"></i>
+                    <div>Log out</div>
                 </button>
             </form>
         </li>

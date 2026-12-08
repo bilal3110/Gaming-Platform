@@ -1,0 +1,410 @@
+:root {
+    --cashpot-ink: #20342b;
+    --cashpot-muted: #65756c;
+    --cashpot-green: #286547;
+    --cashpot-green-dark: #193b2d;
+    --cashpot-gold: #d7b86d;
+    --cashpot-line: #e3e9e4;
+    --cashpot-canvas: #f5f7f4;
+}
+
+.cashpot-sidebar {
+    color: #e5eee8;
+    background: var(--cashpot-green-dark);
+}
+
+.cashpot-sidebar .app-brand {
+    min-height: 82px;
+    padding: 14px 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, .1);
+}
+
+.cashpot-sidebar .app-brand-link {
+    max-width: 100%;
+}
+
+.cashpot-sidebar .app-brand-logo img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+.cashpot-sidebar .menu-inner {
+    padding: 12px 0 20px;
+}
+
+.cashpot-sidebar .menu-inner-shadow {
+    display: none;
+}
+
+.cashpot-sidebar .cashpot-menu-label {
+    padding: 18px 24px 7px;
+    color: #a9c1b2;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.cashpot-sidebar .menu-item {
+    margin: 2px 10px;
+}
+
+.cashpot-sidebar .menu-link {
+    min-height: 44px;
+    margin: 0;
+    border-radius: 7px;
+    color: #e5eee8;
+    font-size: 14px;
+    transition: background-color .16s ease, color .16s ease;
+}
+
+.cashpot-sidebar .menu-link:hover,
+.cashpot-sidebar .menu-link:focus-visible {
+    color: #fff;
+    background: rgba(255, 255, 255, .11);
+}
+
+.cashpot-sidebar .menu-item.active > .menu-link {
+    color: var(--cashpot-ink);
+    background: #f0dfab;
+    font-weight: 700;
+}
+
+.cashpot-sidebar .menu-icon {
+    color: #b6d2c0;
+}
+
+.cashpot-sidebar .menu-item.active .menu-icon {
+    color: var(--cashpot-green-dark);
+}
+
+.cashpot-sidebar button.menu-link {
+    width: 100%;
+    text-align: left;
+    font: inherit;
+}
+
+.cashpot-dashboard {
+    background: var(--cashpot-canvas);
+}
+
+.cashpot-dashboard-navbar {
+    border: 1px solid var(--cashpot-line);
+    box-shadow: 0 2px 10px rgba(32, 52, 43, .04);
+}
+
+.cashpot-dashboard .cashpot-welcome {
+    min-height: 190px;
+    overflow: hidden;
+    border: 0;
+    border-radius: 9px;
+    color: #fff;
+    background: var(--cashpot-green-dark);
+    box-shadow: none;
+}
+
+.cashpot-welcome .card-body {
+    padding: 30px 32px;
+}
+
+.cashpot-welcome-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    color: #d9e7dc;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+}
+
+.cashpot-welcome-kicker::before {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--cashpot-gold);
+    content: "";
+}
+
+.cashpot-welcome .cashpot-welcome-title {
+    margin: 0 0 8px;
+    color: #fff;
+    font-size: clamp(24px, 3vw, 34px);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.cashpot-welcome-copy {
+    max-width: 540px;
+    margin: 0;
+    color: #d3e1d7;
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+.cashpot-welcome-side {
+    display: flex;
+    min-height: 130px;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin: 18px;
+    border: 1px solid rgba(255, 255, 255, .18);
+    border-radius: 8px;
+    color: #f4e3b2;
+    background: rgba(255, 255, 255, .055);
+}
+
+.cashpot-welcome-side i {
+    font-size: 34px;
+}
+
+.cashpot-welcome-side span {
+    display: block;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.cashpot-welcome-side small {
+    display: block;
+    margin-top: 4px;
+    color: #c5d6ca;
+    font-size: 12px;
+}
+
+.cashpot-dashboard .cashpot-stat {
+    min-height: 142px;
+    border: 1px solid var(--cashpot-line);
+    border-radius: 8px;
+    box-shadow: none;
+    transition: border-color .16s ease, transform .16s ease;
+}
+
+.cashpot-dashboard .cashpot-stat:hover {
+    transform: translateY(-2px);
+    border-color: #b8cbbd;
+}
+
+.cashpot-stat .card-body {
+    padding: 20px;
+}
+
+.cashpot-stat .cashpot-stat-icon {
+    display: inline-flex;
+    width: 42px;
+    height: 42px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    color: var(--cashpot-green);
+    background: #edf4ee;
+    font-size: 20px !important;
+}
+
+.cashpot-stat .card-title {
+    color: var(--cashpot-ink);
+    font-size: 28px;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+}
+
+.cashpot-stat .fw-medium {
+    color: var(--cashpot-muted);
+    font-size: 12px;
+    letter-spacing: .035em;
+    text-transform: uppercase;
+}
+
+.cashpot-stat .dropdown {
+    display: none;
+}
+
+.cashpot-quick-access {
+    margin: 4px 0 26px;
+}
+
+.cashpot-section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 14px;
+}
+
+.cashpot-section-heading h2 {
+    margin: 0;
+    color: var(--cashpot-ink);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.cashpot-section-heading p {
+    margin: 4px 0 0;
+    color: var(--cashpot-muted);
+    font-size: 13px;
+}
+
+.cashpot-action-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+    gap: 10px;
+}
+
+.cashpot-action {
+    display: flex;
+    min-height: 70px;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 15px;
+    border: 1px solid var(--cashpot-line);
+    border-radius: 8px;
+    color: var(--cashpot-ink);
+    background: #fff;
+    text-decoration: none;
+    transition: border-color .16s ease, background-color .16s ease, transform .16s ease;
+}
+
+.cashpot-action:hover,
+.cashpot-action:focus-visible {
+    transform: translateY(-1px);
+    border-color: #a8c0ae;
+    color: var(--cashpot-green-dark);
+    background: #fbfdfb;
+}
+
+.cashpot-action:focus-visible,
+.cashpot-sidebar a:focus-visible,
+.cashpot-sidebar button:focus-visible {
+    outline: 3px solid #e8ca78;
+    outline-offset: 2px;
+}
+
+.cashpot-action-icon {
+    display: inline-flex;
+    width: 39px;
+    height: 39px;
+    flex: 0 0 39px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 7px;
+    color: var(--cashpot-green);
+    background: #edf4ee;
+    font-size: 16px;
+}
+
+.cashpot-action-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.cashpot-action-hint {
+    display: block;
+    margin-top: 2px;
+    color: var(--cashpot-muted);
+    font-size: 11px;
+}
+
+.cashpot-admin-tools {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin: 16px 20px 10px;
+}
+
+.cashpot-admin-tools h2 {
+    margin: 0;
+    color: var(--cashpot-ink);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.cashpot-admin-accounts-heading {
+    margin: 0;
+    color: var(--cashpot-ink);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.cashpot-admin-search {
+    width: min(100%, 300px);
+    min-height: 40px;
+    padding: 8px 12px;
+    border: 1px solid #d5dfd7;
+    border-radius: 6px;
+    background: #fff;
+}
+
+.cashpot-admin-search:focus {
+    border-color: var(--cashpot-green);
+    outline: 3px solid rgba(40, 101, 71, .15);
+}
+
+.cashpot-admin-table {
+    margin-bottom: 0;
+}
+
+.cashpot-admin-table thead th {
+    color: var(--cashpot-muted);
+    background: #f7f9f7;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+.cashpot-admin-table tbody td {
+    padding-top: 14px;
+    padding-bottom: 14px;
+    color: var(--cashpot-ink);
+}
+
+.cashpot-admin-empty {
+    color: var(--cashpot-muted) !important;
+    text-align: center;
+}
+
+.cashpot-pagination {
+    margin-top: 14px;
+}
+
+@media (max-width: 575.98px) {
+    .cashpot-welcome .card-body {
+        padding: 23px 20px;
+    }
+
+    .cashpot-welcome-side {
+        min-height: 82px;
+        margin: 0 20px 20px;
+        justify-content: flex-start;
+        padding: 14px;
+    }
+
+    .cashpot-admin-tools {
+        align-items: stretch;
+        flex-direction: column;
+        margin-right: 14px;
+        margin-left: 14px;
+    }
+
+    .cashpot-admin-search {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cashpot-sidebar .menu-link,
+    .cashpot-dashboard .cashpot-stat,
+    .cashpot-action {
+        transition: none;
+    }
+
+    .cashpot-dashboard .cashpot-stat:hover,
+    .cashpot-action:hover {
+        transform: none;
+    }
+}
