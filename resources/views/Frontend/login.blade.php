@@ -1,88 +1,125 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <!-- iOS fullscreen meta tags -->
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta
-      name="apple-mobile-web-app-status-bar-style"
-      content="black-translucent"
-    />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
-    />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-    <!-- Add a custom icon for the home screen -->
-    <link rel="apple-touch-icon" href="/path/to/your-icon.png" />
+@extends('Frontend.layout.main')
 
-    <!-- Add a splash screen -->
-    <link rel="apple-touch-startup-image" href="/path/to/splash.png" />
-    <!-- Bootstrap CSS v5.2.1 -->
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-      integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN"
-      crossorigin="anonymous"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
-    />
-    <link rel="stylesheet" href="{{asset('Frontend/css/styles.css')}}" />
-    <link rel="icon" href="{{asset('Frontend/images/logo.png')}}" type="image/x-icon" />
-    <title>CASH POT Game Interface</title>
-  </head>
-  <body>
-    <div id="overlay">
-      <div id="overlay-logo">
-        <img src="{{asset('Frontend/images/logo.png')}}" alt="">
-      </div>
-      <small>
-        Please rotate your device to landscape mode 📱
-      </small>
+@section('main-section')
+<div id="overlay" role="dialog" aria-live="polite" aria-label="Orientation notice">
+    <div id="overlay-logo">
+        <img src="{{ asset('Frontend/images/logo.png') }}" alt="Cash Pot">
     </div>
-      <div class="login-container">
-        <div class="login-img">
-            <img src="{{asset('Frontend/images/bunny.png')}}" alt="">
-        </div>
-        <div class="login-content">
-            <div class="login-form">
-                <div class="login-logo">
-                    <img src="{{asset('Frontend/images/logo.png')}}" alt="">
-                </div>
-                <form action="{{route('gameLogin')}}" method="POST" id="login-form">
-                  @csrf
-                    <div class="form-group">
-                        <input type="text" name="player_id" id="username" class="form-control" placeholder="User ID" required>
-                    </div>
-                    <div class="form-group">
-                        <input type="password" name="player_password" id="password" class="form-control" placeholder="Password" required>
-                    </div>
-                    <div class="form-check" id="checkbox">
-                        <input class="form-check-input" type="checkbox" value="" name="remember" />
-                        <label class="form-check-label" for=""> Remember Me </label>
-                    </div>
-                    <div class="form-group" id="login-btn">
-                        <button type="submit" class="btn btn-primary">OK</button>
-                    </div>
-                </form>
-            </div>
-        </div>
-      </div>
-    <!-- Bootstrap JavaScript Libraries -->
-    <script src="{{asset('Frontend/js/script.js')}}"></script>
-    <script
-      src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
-      integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
-      crossorigin="anonymous"
-    ></script>
+    <div class="overlay-title">Rotate Device to Landscape</div>
+    <div class="overlay-copy">Cash Pot terminal controls are built for horizontal landscape play.</div>
+</div>
 
-    <script
-      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"
-      integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+"
-      crossorigin="anonymous"
-    ></script>
-  </body>
-</html>
+<main class="terminal-login">
+    <section class="cabinet-showcase" aria-label="Cash Pot arcade preview">
+        <div class="cabinet-meta">
+            <span class="status-badge">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>Terminal Online</span>
+            </span>
+            <span class="status-badge">3 Playable Titles</span>
+        </div>
+
+        <div class="cabinet-art">
+            <img src="{{ asset('Frontend/images/bunny.png') }}" alt="Cash Pot mascot">
+        </div>
+
+        <div class="cabinet-roster">
+            <span class="roster-label">Installed Games:</span>
+            <span class="roster-chip">Keno</span>
+            <span class="roster-chip">Legendary Panda</span>
+            <span class="roster-chip">Viking Jackpot</span>
+        </div>
+    </section>
+
+    <section class="terminal-auth-panel" aria-label="Player sign in">
+        <div class="auth-inner">
+            <div class="auth-brand">
+                <img src="{{ asset('Frontend/images/logo.png') }}" alt="Cash Pot">
+                <span class="status-badge">Player Access</span>
+            </div>
+
+            <div class="auth-eyebrow">Player Terminal // Sign In</div>
+            <h1 class="auth-title">Access Game Floor</h1>
+
+            @if (session('error'))
+                <div class="auth-alert auth-alert--error" role="alert">
+                    <i class="fa-solid fa-triangle-exclamation mt-1" aria-hidden="true"></i>
+                    <span>{{ session('error') }}</span>
+                </div>
+            @endif
+
+            @if (session('success'))
+                <div class="auth-alert auth-alert--success" role="status">
+                    <i class="fa-solid fa-circle-check mt-1" aria-hidden="true"></i>
+                    <span>{{ session('success') }}</span>
+                </div>
+            @endif
+
+            @if (isset($errors) && $errors->any())
+                <div class="auth-alert auth-alert--error" role="alert">
+                    <i class="fa-solid fa-triangle-exclamation mt-1" aria-hidden="true"></i>
+                    <div>
+                        @foreach ($errors->all() as $error)
+                            <div>{{ $error }}</div>
+                        @endforeach
+                    </div>
+                </div>
+            @endif
+
+            <form action="{{ route('gameLogin') }}" method="POST" id="login-form">
+                @csrf
+
+                <div class="terminal-field">
+                    <label for="username" class="terminal-label">User ID</label>
+                    <input
+                        type="text"
+                        name="player_id"
+                        id="username"
+                        class="terminal-input"
+                        value="{{ old('player_id') }}"
+                        placeholder="CashPot-Player-1"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <div class="terminal-field">
+                    <label for="password" class="terminal-label">Password</label>
+                    <div class="input-frame">
+                        <input
+                            type="password"
+                            name="player_password"
+                            id="password"
+                            class="terminal-input terminal-input--with-action"
+                            placeholder="••••••••"
+                            autocomplete="current-password"
+                            required
+                        >
+                        <button
+                            type="button"
+                            class="password-toggle-btn"
+                            data-toggle-password="password"
+                            aria-label="Show password"
+                            aria-pressed="false"
+                        >
+                            <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="terminal-check-row">
+                    <label class="terminal-check" for="rememberCheck">
+                        <input type="checkbox" id="rememberCheck" name="remember" value="1" {{ old('remember') ? 'checked' : '' }}>
+                        <span>Remember this terminal</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-brass w-100">
+                    <span>Enter Lobby</span>
+                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </button>
+            </form>
+        </div>
+    </section>
+</main>
+@endsection

@@ -1,3 +1,5 @@
-@include('frontend.layout.head')
+@include('Frontend.layout.head')
+<body>
 @yield('main-section')
-@include('frontend.layout.footer')
+@stack('scripts')
+@include('Frontend.layout.footer')

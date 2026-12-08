@@ -1,206 +1,398 @@
-document.addEventListener("DOMContentLoaded", function () {
-  // Spin wheel animation
-  const spinWheel = document.querySelector(".spin-wheel");
-  let isSpinning = false;
-
-  spinWheel.addEventListener("click", function () {
-    if (isSpinning) return;
-
-    isSpinning = true;
-    const wheel = document.querySelector(".wheel-sections");
-    const randomDegrees = 1080 + Math.floor(Math.random() * 360);
-
-    wheel.style.transition =
-      "transform 3s cubic-bezier(0.17, 0.67, 0.83, 0.67)";
-    wheel.style.transform = `rotate(${randomDegrees}deg)`;
-  });
-
-  // Audio control
-  const audioControl = document.querySelector(".audio-control");
-  let isMuted = false;
-
-  audioControl.addEventListener("click", function () {
-    isMuted = !isMuted;
-    this.querySelector("svg").style.opacity = isMuted ? 0.5 : 1;
-  });
+document.addEventListener('DOMContentLoaded', () => {
+  initOrientationGuard();
+  initPasswordToggles();
+  initFullscreenToggle();
+  initAudioToggle();
+  initGameLauncher();
+  initBonusWheel();
+  initAutoOpenModals();
+  initFlashAutoDismiss();
 });
 
-document.addEventListener('touchstart', function() {
-  var video = document.querySelector('video');
-  if (video) {
-    video.play();
-  }
-});
+function initOrientationGuard() {
+  const overlay = document.getElementById('overlay');
+  if (!overlay) return;
 
-
-//Full Screen
-document.addEventListener("DOMContentLoaded", function() {
-  let isFullScreen = false;
-  
-  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
-  
-  window.enterFullScreen = function() {
-    if (isFullScreen) return;
-    
-    const elem = document.documentElement;
-    
-    if (!document.fullscreenElement && 
-        !document.webkitFullscreenElement && 
-        !document.mozFullScreenElement &&
-        !document.msFullscreenElement) {
-      
-      if (elem.requestFullscreen) {
-        elem.requestFullscreen();
-      } else if (elem.mozRequestFullScreen) {
-        elem.mozRequestFullScreen();
-      } else if (elem.webkitRequestFullscreen) {
-        elem.webkitRequestFullscreen();
-      } else if (elem.msRequestFullscreen) {
-        elem.msRequestFullscreen();
-      }
-      
-      isFullScreen = true;
-    }
+  const update = () => {
+    const isPortrait = window.matchMedia('(orientation: portrait)').matches;
+    overlay.classList.toggle('is-visible', isPortrait);
   };
-  
-  window.exitFullScreen = function() {
-    if (!isFullScreen) return;
-    
-    if (document.exitFullscreen) {
-      document.exitFullscreen();
-    } else if (document.mozCancelFullScreen) {
-      document.mozCancelFullScreen();
-    } else if (document.webkitExitFullscreen) {
-      document.webkitExitFullscreen();
-    } else if (document.msExitFullscreen) {
-      document.msExitFullscreen();
-    }
-    
-    isFullScreen = false;
-  };
-  
-  document.addEventListener('click', function(event) {
-    if (event.target.tagName === 'BUTTON') {
-      return;
-    }
-    
-    if (!isFullScreen) {
-      window.enterFullScreen();
-    }
-  });
-  
-  document.addEventListener("fullscreenchange", function() {
-    isFullScreen = !!document.fullscreenElement;
-  });
-  document.addEventListener("webkitfullscreenchange", function() {
-    isFullScreen = !!document.webkitFullscreenElement;
-  });
-  document.addEventListener("mozfullscreenchange", function() {
-    isFullScreen = !!document.mozFullScreenElement;
-  });
-  document.addEventListener("MSFullscreenChange", function() {
-    isFullScreen = !!document.msFullscreenElement;
-  });
-  
-  if (isIOS) {
-    const iosNote = document.createElement('div');
-    iosNote.style.position = 'fixed';
-    iosNote.style.bottom = '10px';
-    iosNote.style.left = '10px';
-    iosNote.style.padding = '10px';
-    iosNote.style.backgroundColor = 'rgba(0,0,0,0.7)';
-    iosNote.style.color = 'white';
-    iosNote.style.borderRadius = '5px';
-    iosNote.style.fontSize = '14px';
-    iosNote.style.zIndex = '9999';
-    iosNote.innerHTML = 'iOS has limited fullscreen support. For best experience, add to home screen.';
-    iosNote.style.display = 'none'; 
-    document.body.appendChild(iosNote);
-    
-    window.enterFullScreen = function() {
-      iosNote.style.display = 'block';
-      setTimeout(function() {
-        iosNote.style.display = 'none';
-      }, 5000); 
-    };
-    
-    window.exitFullScreen = function() {
-      iosNote.style.display = 'none';
-    };
 
-    function hideSafariToolbar() {
-      setTimeout(() => {
-        window.scrollTo(0, 1);
-      }, 300);
-    }
-
-    // Trigger hiding toolbar on scroll
-    document.addEventListener("scroll", hideSafariToolbar);
-  }
-});
-
-
-// Orientation check
-// function checkOrientation() {
-//   if (screen.orientation.type.startsWith("portrait")) {
-//     alert(
-//       "Please rotate your device to landscape mode for the best experience."
-//     );
-//   }
-// }
-
-// checkOrientation();
-// screen.orientation.addEventListener("change", checkOrientation);
-
-function checkOrientation() {
-  const overlay = document.getElementById("overlay");
-  const isPortrait = window.matchMedia("(orientation: portrait)").matches;
-
-  if (isPortrait) {
-    overlay.style.display = "flex";
-  } else {
-    overlay.style.display = "none";
-  }
+  update();
+  window.addEventListener('resize', update);
+  window.addEventListener('orientationchange', update);
 }
 
-checkOrientation();
+function initPasswordToggles() {
+  const buttons = document.querySelectorAll('[data-toggle-password]');
+  buttons.forEach((button) => {
+    const targetId = button.getAttribute('data-toggle-password');
+    const input = targetId ? document.getElementById(targetId) : null;
+    if (!input) return;
 
-window.addEventListener("resize", checkOrientation);
-window.addEventListener("orientationchange", checkOrientation);
+    button.addEventListener('click', () => {
+      const reveal = input.type === 'password';
+      input.type = reveal ? 'text' : 'password';
+      button.setAttribute('aria-pressed', String(reveal));
+      button.setAttribute('aria-label', reveal ? 'Hide password' : 'Show password');
 
-//Sound Toggle
-
-// const soundToggle = document.getElementById("soundToggle");
-// const audio = document.getElementById("audio");
-
-// soundToggle.addEventListener("click", function() {
-//   if (audio.paused) {
-//     audio.play();
-//     soundToggle.innerHTML = '<i class="fas fa-volume-up"></i>';
-//   } else {
-//     audio.pause();
-//     soundToggle.innerHTML = '<i class="fas fa-volume-mute"></i>';
-//   }
-// });
-
-const soundToggle = document.getElementById("soundToggle");
-const audio = document.getElementById("audio");
-
-document.addEventListener("DOMContentLoaded", () => {
-  audio.play().then(() => {
-    console.log("Audio autoplayed successfully.");
-  }).catch(() => {
-    console.log("Autoplay was blocked, waiting for user interaction.");
+      const icon = button.querySelector('i');
+      if (icon) {
+        icon.className = reveal ? 'fa-regular fa-eye-slash' : 'fa-regular fa-eye';
+      }
+    });
   });
-});
+}
 
-soundToggle.addEventListener("click", function () {
-  if (audio.paused) {
-    audio.muted = false;  // Unmute when user interacts
-    audio.play();
-    soundToggle.innerHTML = '<i class="fas fa-volume-up"></i>';
-  } else {
-    audio.pause();
-    soundToggle.innerHTML = '<i class="fas fa-volume-mute"></i>';
-  }
-});
+function initFullscreenToggle() {
+  const toggleBtn = document.getElementById('fullscreenToggle');
+  if (!toggleBtn) return;
+
+  const labelEl = document.getElementById('fullscreenLabel');
+  const iconEl = toggleBtn.querySelector('i');
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+
+  const getFullscreenElement = () =>
+    document.fullscreenElement ||
+    document.webkitFullscreenElement ||
+    document.mozFullScreenElement ||
+    document.msFullscreenElement ||
+    null;
+
+  const syncState = () => {
+    const active = Boolean(getFullscreenElement());
+    toggleBtn.setAttribute('aria-pressed', String(active));
+    if (labelEl) {
+      labelEl.textContent = active ? 'Exit Full' : 'Fullscreen';
+    }
+    if (iconEl) {
+      iconEl.className = active ? 'fa-solid fa-compress' : 'fa-solid fa-expand';
+    }
+  };
+
+  const showIOSNotice = () => {
+    let notice = document.getElementById('iosFullscreenNotice');
+    if (!notice) {
+      notice = document.createElement('div');
+      notice.id = 'iosFullscreenNotice';
+      notice.className = 'lobby-flash auth-alert auth-alert--success';
+      notice.textContent = 'For iOS fullscreen, use Share → Add to Home Screen.';
+      document.body.appendChild(notice);
+    }
+    notice.style.display = 'flex';
+    window.setTimeout(() => {
+      notice.style.display = 'none';
+    }, 4500);
+  };
+
+  toggleBtn.addEventListener('click', () => {
+    const active = Boolean(getFullscreenElement());
+    const root = document.documentElement;
+
+    if (!active) {
+      if (isIOS && !root.requestFullscreen && !root.webkitRequestFullscreen) {
+        showIOSNotice();
+        return;
+      }
+
+      const req =
+        root.requestFullscreen ||
+        root.webkitRequestFullscreen ||
+        root.mozRequestFullScreen ||
+        root.msRequestFullscreen;
+
+      if (req) {
+        Promise.resolve(req.call(root)).catch(() => {
+          if (isIOS) showIOSNotice();
+        });
+      } else if (isIOS) {
+        showIOSNotice();
+      }
+      return;
+    }
+
+    const exit =
+      document.exitFullscreen ||
+      document.webkitExitFullscreen ||
+      document.mozCancelFullScreen ||
+      document.msExitFullscreen;
+
+    if (exit) {
+      Promise.resolve(exit.call(document)).catch(() => {});
+    }
+  });
+
+  ['fullscreenchange', 'webkitfullscreenchange', 'mozfullscreenchange', 'MSFullscreenChange'].forEach((evt) => {
+    document.addEventListener(evt, syncState);
+  });
+
+  syncState();
+}
+
+function initAudioToggle() {
+  const soundToggle = document.getElementById('soundToggle');
+  const audio = document.getElementById('audio');
+  if (!soundToggle || !audio) return;
+
+  const labelEl = document.getElementById('soundToggleLabel');
+  const iconEl = soundToggle.querySelector('i');
+
+  const syncAudioUI = (playing) => {
+    soundToggle.setAttribute('aria-pressed', String(playing));
+    if (labelEl) {
+      labelEl.textContent = playing ? 'Sound On' : 'Muted';
+    }
+    if (iconEl) {
+      iconEl.className = playing ? 'fa-solid fa-volume-up' : 'fa-solid fa-volume-mute';
+    }
+  };
+
+  syncAudioUI(false);
+
+  soundToggle.addEventListener('click', () => {
+    if (audio.paused || audio.muted) {
+      audio.muted = false;
+      audio
+        .play()
+        .then(() => syncAudioUI(true))
+        .catch(() => syncAudioUI(false));
+    } else {
+      audio.pause();
+      audio.muted = true;
+      syncAudioUI(false);
+    }
+  });
+}
+
+function initGameLauncher() {
+  const container = document.getElementById('game-cards');
+  if (!container) return;
+
+  const games = Array.isArray(window.CASHPOT_GAMES) ? window.CASHPOT_GAMES : [];
+  const countReadout = document.getElementById('gameCountReadout');
+  const filterButtons = document.querySelectorAll('.switch-btn[data-filter]');
+
+  const buildTile = (game, isFeatured) => {
+    const link = document.createElement('a');
+    link.href = `/games/${encodeURIComponent(game.folder)}/index.html`;
+    link.className = `game-tile ${isFeatured ? 'game-tile--featured' : 'game-tile--row'}`;
+
+    const backdrop = document.createElement('div');
+    backdrop.className = 'game-tile__backdrop';
+    if (game.backdrop) {
+      backdrop.style.backgroundImage = `url('${game.backdrop}')`;
+    }
+
+    const scrim = document.createElement('div');
+    scrim.className = 'game-tile__scrim';
+
+    link.appendChild(backdrop);
+    link.appendChild(scrim);
+
+    const img = document.createElement('img');
+    img.src = game.thumbnail || '/Frontend/images/logo.png';
+    img.alt = game.title;
+    img.onerror = function handleImgError() {
+      this.onerror = null;
+      this.src = '/Frontend/images/logo.png';
+    };
+
+    if (isFeatured) {
+      const top = document.createElement('div');
+      top.className = 'game-tile__top';
+
+      const code = document.createElement('span');
+      code.className = 'game-tile__index';
+      code.textContent = `UNIT // ${game.code || '01'}`;
+
+      const cat = document.createElement('span');
+      cat.className = 'game-tile__cat';
+      cat.textContent = game.category || 'Game';
+
+      top.appendChild(code);
+      top.appendChild(cat);
+
+      const center = document.createElement('div');
+      center.className = 'game-tile__center';
+      img.className = 'game-tile__logo';
+      center.appendChild(img);
+
+      const footer = document.createElement('div');
+      footer.className = 'game-tile__footer';
+
+      const info = document.createElement('div');
+      const title = document.createElement('h2');
+      title.className = 'game-tile__title';
+      title.textContent = game.title;
+
+      const desc = document.createElement('p');
+      desc.className = 'game-tile__desc';
+      desc.textContent = game.tagline || '';
+
+      info.appendChild(title);
+      info.appendChild(desc);
+
+      const cta = document.createElement('span');
+      cta.className = 'game-tile__cta';
+      cta.innerHTML = '<span>Launch</span><i class="fa-solid fa-play" aria-hidden="true"></i>';
+
+      footer.appendChild(info);
+      footer.appendChild(cta);
+
+      link.appendChild(top);
+      link.appendChild(center);
+      link.appendChild(footer);
+      return link;
+    }
+
+    img.className = 'game-tile__thumb';
+
+    const info = document.createElement('div');
+    info.className = 'game-tile__info';
+
+    const metaRow = document.createElement('div');
+    metaRow.className = 'd-flex align-items-center gap-2';
+
+    const code = document.createElement('span');
+    code.className = 'game-tile__index';
+    code.textContent = game.code || '';
+
+    const cat = document.createElement('span');
+    cat.className = 'game-tile__cat';
+    cat.textContent = game.category || 'Game';
+
+    metaRow.appendChild(code);
+    metaRow.appendChild(cat);
+
+    const title = document.createElement('h2');
+    title.className = 'game-tile__title';
+    title.textContent = game.title;
+
+    const desc = document.createElement('p');
+    desc.className = 'game-tile__desc';
+    desc.textContent = game.tagline || '';
+
+    info.appendChild(metaRow);
+    info.appendChild(title);
+    info.appendChild(desc);
+
+    const cta = document.createElement('span');
+    cta.className = 'game-tile__cta';
+    cta.innerHTML = '<span>Play</span><i class="fa-solid fa-play" aria-hidden="true"></i>';
+
+    link.appendChild(img);
+    link.appendChild(info);
+    link.appendChild(cta);
+    return link;
+  };
+
+  const renderGames = (list) => {
+    container.innerHTML = '';
+    container.classList.toggle('is-single', list.length <= 1);
+
+    if (countReadout) {
+      countReadout.textContent = `${list.length} ${list.length === 1 ? 'Title' : 'Titles'}`;
+    }
+
+    if (list.length === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'launcher-empty';
+      empty.textContent = 'No games match the selected filter.';
+      container.appendChild(empty);
+      return;
+    }
+
+    list.forEach((game, idx) => {
+      container.appendChild(buildTile(game, idx === 0));
+    });
+  };
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      filterButtons.forEach((item) => {
+        item.classList.remove('is-active');
+        item.setAttribute('aria-pressed', 'false');
+      });
+
+      btn.classList.add('is-active');
+      btn.setAttribute('aria-pressed', 'true');
+
+      const filter = btn.getAttribute('data-filter');
+      const filtered =
+        !filter || filter === 'all'
+          ? games
+          : games.filter((game) => game.category === filter);
+
+      renderGames(filtered);
+    });
+  });
+
+  renderGames(games);
+}
+
+function initBonusWheel() {
+  const trigger = document.getElementById('spinWheelBtn');
+  const wheel = document.querySelector('.wheel-sections');
+  const resultEl = document.getElementById('wheelResult');
+  if (!trigger || !wheel) return;
+
+  const outcomes = [
+    '2x Multiplier Spot',
+    'Free Round Pick',
+    'Lucky Line Active',
+    'Hot Reel Boost',
+    'Jackpot Tracker',
+    'Bonus Try Ready',
+  ];
+
+  let isSpinning = false;
+  let totalRotation = 0;
+
+  const finishSpin = () => {
+    if (!isSpinning) return;
+    isSpinning = false;
+    trigger.disabled = false;
+    if (resultEl) {
+      const pick = outcomes[Math.floor(Math.random() * outcomes.length)];
+      resultEl.textContent = pick;
+    }
+  };
+
+  wheel.addEventListener('transitionend', finishSpin);
+
+  trigger.addEventListener('click', () => {
+    if (isSpinning) return;
+    isSpinning = true;
+    trigger.disabled = true;
+
+    if (resultEl) {
+      resultEl.textContent = 'Spinning...';
+    }
+
+    const extraDegrees = 1080 + Math.floor(Math.random() * 360);
+    totalRotation += extraDegrees;
+
+    wheel.style.transition = 'transform 2.6s cubic-bezier(0.17, 0.67, 0.24, 1)';
+    wheel.style.transform = `rotate(${totalRotation}deg)`;
+
+    window.setTimeout(finishSpin, 2800);
+  });
+}
+
+function initAutoOpenModals() {
+  const pwdModalEl = document.getElementById('modalId2');
+  if (!pwdModalEl || pwdModalEl.getAttribute('data-auto-open') !== 'true') return;
+  if (typeof window.bootstrap === 'undefined' || !window.bootstrap.Modal) return;
+
+  const modal = window.bootstrap.Modal.getOrCreateInstance(pwdModalEl);
+  modal.show();
+}
+
+function initFlashAutoDismiss() {
+  const flash = document.querySelector('.lobby-flash');
+  if (!flash) return;
+
+  window.setTimeout(() => {
+    flash.style.display = 'none';
+  }, 5000);
+}
